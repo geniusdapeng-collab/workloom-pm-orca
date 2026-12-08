@@ -1,0 +1,5 @@
+{
+  "description": "独立 ORCA 镜像目标由运营方显式配置。默认目标列表为空；凭据使用受控环境变量。",
+  "targets": [],
+  "stateFile": ".safety-mirror-state.json"
+}

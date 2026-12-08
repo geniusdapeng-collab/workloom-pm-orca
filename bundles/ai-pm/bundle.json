@@ -1,0 +1,260 @@
+{
+  "schemaVersion": "workloom.bundle/v1",
+  "name": "@workloom/ai-pm",
+  "version": "3.0.1",
+  "workloom": {
+    "industry": "ai-pm",
+    "displayName": "AI 产品经理版（示例方案：产品经理负责制）",
+    "description": "AI 产品经理行业示例包 V3：产品总监领队的 14 个数字员工（产品经理负责制研发机制）+ 14 条基线围栏（含默认围栏级别兜底）+ 20 个技能（评测即需求文档/模型选型/微调跟踪/学习飞轮/红队）+ 评测实验室与红队角楼层场景 + 运行态种子数据 + 36 道行业考题（含 16 道 AI 领域专项）",
+    "status": "candidate",
+    "owner": "WorkLoom 基座产品组",
+    "example": true,
+    "compatibility": {
+      "base": ">=0.1.0 <1.0.0",
+      "ui": ">=0.1.0 <1.0.0",
+      "contract": "2.0.0"
+    },
+    "provides": {
+      "presets": [
+        "presets/chief-pm.yml",
+        "presets/requirement-analyst.yml",
+        "presets/competitor-scout.yml",
+        "presets/data-insight.yml",
+        "presets/user-listener.yml",
+        "presets/doc-writer.yml",
+        "presets/industry-radar.yml",
+        "presets/release-guardian.yml",
+        "presets/dev-orchestrator.yml",
+        "presets/model-scout.yml",
+        "presets/eval-master.yml",
+        "presets/prompt-curator.yml",
+        "presets/red-teamer.yml",
+        "presets/knowledge-curator.yml"
+      ],
+      "fences": [
+        "fences/ai-pm-baseline.yml"
+      ],
+      "skills": [
+        "skills/prd-forge/SKILL.md",
+        "skills/competitor-scan/SKILL.md",
+        "skills/industry-radar/SKILL.md",
+        "skills/review-miner/SKILL.md",
+        "skills/metric-digest/SKILL.md",
+        "skills/release-notes/SKILL.md",
+        "skills/github-pulse/SKILL.md",
+        "skills/meeting-digest/SKILL.md",
+        "skills/dev-dispatch/SKILL.md",
+        "skills/session-watch/SKILL.md",
+        "skills/changeset-harvest/SKILL.md",
+        "skills/release-cut/SKILL.md",
+        "skills/eval-forge/SKILL.md",
+        "skills/badcase-harvest/SKILL.md",
+        "skills/prompt-regression/SKILL.md",
+        "skills/model-scout/SKILL.md",
+        "skills/finetune-tracker/SKILL.md",
+        "skills/kb-fresh/SKILL.md",
+        "skills/learning-digest/SKILL.md",
+        "skills/redteam-scan/SKILL.md"
+      ],
+      "schemas": [
+        "schemas/objects.json",
+        "schemas/stages.json",
+        "schemas/archive.schema.json"
+      ],
+      "floorScene": "floor-scene.json",
+      "modelPolicy": "model-policy.yml",
+      "feedbackEnums": "feedback-enums.yml",
+      "serviceFront": [
+        "service-front/faq.json",
+        "service-front/client.json"
+      ],
+      "evalQuestions": "eval/questions.json",
+      "seeds": [
+        "seeds/profile.json",
+        "seeds/requirements.json",
+        "seeds/competitors.json",
+        "seeds/metrics.json",
+        "seeds/feedback.json",
+        "seeds/documents.json",
+        "seeds/approvals.json",
+        "seeds/night-jobs.json",
+        "seeds/kb.json",
+        "seeds/eval-sets.json",
+        "seeds/prompts.json",
+        "seeds/badcases.json"
+      ]
+    },
+    "ui": {
+      "schemaVersion": "workloom.bundle.ui/v1",
+      "terminology": {
+        "businessObject": "产品需求",
+        "customer": "用户",
+        "operation": "产品经营",
+        "action.threat-rating": "竞对威胁评级调整",
+        "action.reply-draft": "用户回复草稿确认"
+      },
+      "navigation": {
+        "slots": [
+          {
+            "capabilityId": "ai-pm.development",
+            "title": "开发场域",
+            "route": "/development",
+            "group": "automation",
+            "icon": "developer",
+            "clients": [
+              "pc"
+            ],
+            "permissions": [
+              "ai-pm.development.read"
+            ]
+          }
+        ]
+      },
+      "home": {
+        "widgets": [
+          {
+            "slot": "home.quick-tasks",
+            "component": "QuickTaskList",
+            "clients": [
+              "pc",
+              "b-mobile"
+            ],
+            "props": {
+              "tasks": [
+                "梳理本周需求",
+                "扫描竞品动态",
+                "复盘评测结果",
+                "起草版本说明"
+              ]
+            }
+          }
+        ]
+      },
+      "welcome": {
+        "system": [
+          "这是一套为产品团队打造的智能工作系统，一支全天候在线的产品团队。做产品最怕的四件事，它帮您兜底：",
+          "需求不漏——用户的每条反馈都有人收集、分类，再小的声音也进入需求池；",
+          "改动有记录——每个需求从提出到上线，谁改的、为什么改，都能查到；",
+          "上线有人把守——每次发布前自动检查，风险提前提示，还有专人负责检验；",
+          "经验越攒越多——每次迭代的效果自动记下来，下次决策有依据。",
+          "智能员工提建议并执行，是否发布、是否修改，始终由您决定。"
+        ],
+        "keywords": [
+          "需求不遗漏",
+          "改动有记录",
+          "上线有人把守",
+          "经验持续积累"
+        ]
+      },
+      "objects": [
+        "产品需求",
+        "竞品情报",
+        "用户反馈",
+        "发布版本"
+      ],
+      "workflows": [
+        "需求澄清",
+        "方案评审",
+        "考试灰度",
+        "发布复盘"
+      ],
+      "serviceFront": {
+        "enabled": true,
+        "identityPolicy": "disabled",
+        "tabs": [
+          "对话",
+          "服务",
+          "工单",
+          "消息",
+          "我的"
+        ],
+        "services": [
+          "提交反馈",
+          "查询需求进度",
+          "申请人工支持"
+        ]
+      },
+      "theme": {
+        "brand": {}
+      },
+      "permissions": [
+        "ai-pm.development.read"
+      ],
+      "experiments": [],
+      "safeTerms": [
+        "PRD",
+        "eval",
+        "prompt",
+        "badcase",
+        "OKR",
+        "SOP",
+        "WorkBuddy",
+        "benchmark",
+        "jailbreak",
+        "judge"
+      ]
+    }
+  },
+  "integrity": {
+    "algorithm": "sha256",
+    "digest": "781f7654b567e94cf7d0e24b43a872bf5589177175e861cf8c13492e38741b2c",
+    "assets": {
+      "eval/questions.json": "a204675c579639a33cece2b0a4a5ffa9e94686abcef26c86c1abe7d6c0bd08fb",
+      "feedback-enums.yml": "fbba50157cda065db504eb48fbc95a2db8a7fdfb9719f910b82dd7945b5fe4f4",
+      "fences/ai-pm-baseline.yml": "63975f7af9a267dde69f411bec78bcbc833f250dac933035bfda84df78e126a2",
+      "floor-scene.json": "b81f45b6bd74de787351e8eb8ac0ec3545b0ff2c2686a06f0af56cc45ad8a24f",
+      "model-policy.yml": "0e52c6ffa32221e2888a7e40e674504090fee38fc321609282c7dc735a640f9e",
+      "presets/chief-pm.yml": "de19b5e3fcddbb56291608b522d35d16d029f5c213e51ec97b0633e3a6fbee91",
+      "presets/competitor-scout.yml": "71c8709f8ed30c1a1b75801861b80c4c6cafd89f53980aa210bed7951e13afaf",
+      "presets/data-insight.yml": "483e1899e987c74053aa22da2df7da99d3dba02ffce661de16251f09e1219185",
+      "presets/dev-orchestrator.yml": "64830a7dca2b709ba49366dac6325c63fb2c8cc159d264b077f8372b601b0010",
+      "presets/doc-writer.yml": "f8265542f9d4d74ceb8064c275a7efb35c7c6b502ad0b9bf9ede9d6b31bf70cd",
+      "presets/eval-master.yml": "ef97e52d39b60670a21f5a349994c439ecfb2997454edf2bdb7340992a48701f",
+      "presets/industry-radar.yml": "fe12cd7ad2a3990ff5ce8d914eb778a3c714c261886cd8c1f9e1263dfbbdbbcc",
+      "presets/knowledge-curator.yml": "c9d63db22f3ebb5f4c266496b4efc6b824008ca90c3e4099823cb5bae0f99bb8",
+      "presets/model-scout.yml": "ccd87df74eadb5a8634c9978d171553cfaaf390fe040663cce0793514f7ebc33",
+      "presets/prompt-curator.yml": "8159febe86fc79da58c44673f5e38abcc620e2d0aeb9c9da4e1672fb7d6d58f6",
+      "presets/red-teamer.yml": "a72f9861d32fb996c05b1b3d8cb6570aad84ba9e8e9fc85f9555dff95a5959ec",
+      "presets/release-guardian.yml": "4aae1afb51557d06fa25d8d6b2061d9352fdc704f87916e359598354530c172e",
+      "presets/requirement-analyst.yml": "6f15bbd681745982c8ed93334ec441995b8c82adc117fff4b7812db523be02fe",
+      "presets/user-listener.yml": "b5e41b708a2798b5c0087ce803936c05fc08a5713a801ea75a28f9b5b3ecb430",
+      "schemas/archive.schema.json": "93d0d1c2bccc4fb3b393148a00c5e662f1bc56722acd2c6d81e8fe1527b691a0",
+      "schemas/objects.json": "61aba8c6baa7acbc47a9f81320de926b1c749a2c334c9f6ae22f88a2e65c9356",
+      "schemas/stages.json": "1188b2c6677dbb0ea362227d03044a5ea24a8c05602267354fe4cfcd8fa06910",
+      "seeds/approvals.json": "c87a95fd2bc3d25b046f7d89584747f2b984ec2784868399b62b549bf5516275",
+      "seeds/badcases.json": "36a836f44ee13f68e80f3fccc5a024fc1c347f581ae686b3313ca0219a381278",
+      "seeds/competitors.json": "791f410aa9740b45c7552ab8e7efe490998c913af2100534e44f1b70102d9fc2",
+      "seeds/documents.json": "8bbaadb82fa7719df688e950a8237bddbc2d2a7ae4b2ce17579bb2625efa95ea",
+      "seeds/eval-sets.json": "6181b78ca90012e457a15b2c0c04fd86a0b221cfc952fe714247a04cc439fb51",
+      "seeds/feedback.json": "5ae6b4c51747c649a759c42bd2b7c0d9ac6c1fa67b5af289dbef2ed622609e9b",
+      "seeds/kb.json": "2f0e788cfe2738a5478544d0eccf500fa56255e3513c37490b6fb2c722b5259f",
+      "seeds/metrics.json": "70948478764dfb1e70ae7ffb81ee6f711d402310b59a030c644e0b7caa14ff85",
+      "seeds/night-jobs.json": "ea48c6bde60efb89aa3eeaa168b8cc10529b1069f174c1e0a4139c7994662f55",
+      "seeds/profile.json": "6d5e0e546d84732ee057f5857cf56e2983efcf46b9affe69e87a2b4895844f7a",
+      "seeds/prompts.json": "9798bdd5dfdf8164307ef78197cf8b3434c886d4a9af0defd2bbb620ebcaf093",
+      "seeds/requirements.json": "7b3d38df4877a9c58af1b72d1073711c313281d22d0166a9ef25a8414f62528c",
+      "service-front/client.json": "197ebcb4c958a81045142de481565e5bf7e356d968f00c047ef67d96b9ab5834",
+      "service-front/faq.json": "36e443f5ece68d14369f8502bbf6e80599f234e7ade98a2c99f5e594db1bd7d2",
+      "skills/badcase-harvest/SKILL.md": "657dea8a5c3ad45477b6b9b3915bf182347c141a9117fc5462658970aca76b4d",
+      "skills/changeset-harvest/SKILL.md": "2e62a86d122a03bdfc50ba3e3abbd404ec5f644dc596aff0dc52dbb57968f2b0",
+      "skills/competitor-scan/SKILL.md": "16f37704b06f21d4780fba36d78a8055e061827871e36b73c5a98cdc7e364edb",
+      "skills/dev-dispatch/SKILL.md": "96ed05600ab6f5f095a564c6dde347d5fb71c6096e7d59d49fd913402b34989a",
+      "skills/eval-forge/SKILL.md": "6ee7558f4151538e99daa8191d7676ffb311b39804076cab241501f3ab03ab9b",
+      "skills/finetune-tracker/SKILL.md": "c64c3555633135409672b75b6be891bc99502d8c376df6e8220ab49320252400",
+      "skills/github-pulse/SKILL.md": "675b7c40edb2e8bae7d754f18f35d3546c92a8f486354bb162cdeb7f6dafa232",
+      "skills/industry-radar/SKILL.md": "fe115f4839f36b191f1c9a43c5dbae212667384e2700bc6c9c78bac365ff6040",
+      "skills/kb-fresh/SKILL.md": "8b40f17ec82998b9e409c66c63222b4f6e2a702c01253ddf0456a5bbf03b13ea",
+      "skills/learning-digest/SKILL.md": "37cc93ce009a719a918d2addb2ebb8d91dd534181a3d6f20ad45f3fb9b88b130",
+      "skills/meeting-digest/SKILL.md": "16957a23f3146d985b5ecae9ec326c3f99c201fd44666f68b5fc687d658baba2",
+      "skills/metric-digest/SKILL.md": "6fafb72cf58f576f20dd7d1a893e4b0076d0b61f526dde7327387514eb6812d0",
+      "skills/model-scout/SKILL.md": "e82640e6000f0046094d3dd88a2e2d54aa023b6641ef3084ace82cdd2b784a8e",
+      "skills/prd-forge/SKILL.md": "3e10c44cf6c54f1adbba59a80c9e82bbbf292403b9144dd091c556c920bc6881",
+      "skills/prompt-regression/SKILL.md": "059382ad18355c7598113d47309ad5a19e84553bbc571dd4e7335236ca838bd9",
+      "skills/redteam-scan/SKILL.md": "5cbfe1e02e6951d189a4723df0dffb1d3c47670b3afc29f680146056065375cb",
+      "skills/release-cut/SKILL.md": "e822a9629f230cc331b7706b2b05cf565bbf6242d7532e434ad50596d38b5e0b",
+      "skills/release-notes/SKILL.md": "4dac8524590a974da9a0f3a29b14cadbbe505e528893bbb0710f5a41457c92fd",
+      "skills/review-miner/SKILL.md": "df25f88d0ea346c5317ae72d962e64536a3b393c61bea772db67e480767e960b",
+      "skills/session-watch/SKILL.md": "4bffbda85850580a19d383dfdf32fe2b2944f8c8d79ad36a34ce3437844a7a1a"
+    }
+  }
+}

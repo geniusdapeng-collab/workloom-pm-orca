@@ -1,0 +1,476 @@
+{
+  "schemaVersion": "workloom.acceptance-profile/v2",
+  "repo": "geniusdapeng-collab/workloom-pm",
+  "productName": "WorkLoom PM",
+  "lane": "industry",
+  "primaryBundle": "ai-pm",
+  "workspaceId": null,
+  "dataMode": "simulated",
+  "startup": {
+    "command": "WORKLOOM_SCHEDULER_MS=0 SERVER_HOST=127.0.0.1 SERVER_PORT=8987 WEB_PORT=5373 WEBB_PORT=5375 WEBC_PORT=5376 pnpm exec concurrently -k -n server,pc,b-mobile,c-mobile \"pnpm -C apps/server start\" \"pnpm -C apps/web exec vite --host 127.0.0.1 --port 5373 --strictPort\" \"pnpm -C apps/webb exec vite --host 127.0.0.1 --port 5375 --strictPort\" \"pnpm -C apps/webc exec vite --host 127.0.0.1 --port 5376 --strictPort\"",
+    "ports": {
+      "pc": 5373,
+      "bMobile": 5375,
+      "cMobile": 5376,
+      "server": 8987
+    },
+    "entryRoute": "/development",
+    "notes": "显式四进程源码命令：使用现有 server start 与三个 Vite 入口；仅 loopback，前端 strictPort，不迁移、不 seed、不清理或接管已有端口。执行前须配置本产品独立测试数据库与受控模型预算；启动会包含既有恢复逻辑，不能指向原 IM/客户数据库。本轮仅验证声明，未执行此启动命令；这些是声明端口，不是已启动证据。"
+  },
+  "identity": {
+    "workspaceSlug": "ai-pm-demo",
+    "human": "MEM-001",
+    "guest": "demo-direct",
+    "authTokenEnv": "ACCEPTANCE_AUTH_TOKEN"
+  },
+  "surfaces": {
+    "pcRoutes": [
+      "/development",
+      "/",
+      "/inbox",
+      "/tasks",
+      "/approvals",
+      "/reports",
+      "/service",
+      "/executive",
+      "/guardrails",
+      "/exams",
+      "/memory",
+      "/night",
+      "/skills",
+      "/members",
+      "/partners",
+      "/account",
+      "/workspaces",
+      "/customize",
+      "/configuration",
+      "/assembly",
+      "/agents",
+      "/portfolio",
+      "/events",
+      "/models",
+      "/onboarding"
+    ],
+    "bMobileRoutes": [
+      "/",
+      "/inbox",
+      "/tasks",
+      "/operations",
+      "/account"
+    ],
+    "cRoutes": [
+      "#chat",
+      "#service",
+      "#tickets",
+      "#messages",
+      "#me"
+    ]
+  },
+  "thresholds": {
+    "firstValueMs": 20000,
+    "dispatchMs": 60000,
+    "approvalMs": 30000,
+    "traceClicks": 2,
+    "guestFirstReplyMs": 30000,
+    "decisionQuota": 7,
+    "minContrastRatio": 4.5,
+    "idleInterruptionWindowS": 20,
+    "taskSuccessP0": 1.0,
+    "taskSuccessP1": 0.9,
+    "susMin": 68,
+    "susTarget": 80,
+    "seqMin": 5.5,
+    "csatMin": 4.2,
+    "targetSizePx": 24,
+    "zoomPercent": 200,
+    "axCritical": 0,
+    "adr1Target": 0.85,
+    "hirNiMax": 0.1,
+    "h34Max": 0.03,
+    "hmpoMax": 0.5,
+    "passK": 5,
+    "p0PassKTarget": 0.8,
+    "offlineAuditSample": 10,
+    "soakHours": 24
+  },
+  "ux": {
+    "personas": [
+      {
+        "id": "owner",
+        "jtbd": [
+          "提出 PM 目标、核对分工与交付文件，看到阻断原因和需要本人批准的事项"
+        ],
+        "criticality": "P0"
+      },
+      {
+        "id": "manager",
+        "jtbd": [
+          "检查需求、实现、评测与交付节点的依赖，以及真实产物和验证回执"
+        ],
+        "criticality": "P0"
+      },
+      {
+        "id": "staff",
+        "jtbd": [
+          "复核产物内容、文件摘要、独立测试与失败/取消证据"
+        ],
+        "criticality": "P0"
+      },
+      {
+        "id": "partner",
+        "jtbd": [
+          "确认继承协作界面的授权边界；不把它当本轮 PM DAG 达成证据"
+        ],
+        "criticality": "P1"
+      },
+      {
+        "id": "guest",
+        "jtbd": [
+          "识别继承访客服务的权限与联系路径；本轮 PM 代表目标不派发访客业务任务"
+        ],
+        "criticality": "P0"
+      }
+    ],
+    "journeys": [
+      {
+        "id": "U-01",
+        "persona": "owner",
+        "stage": "first-run",
+        "title": "首启看到价值与待拍板",
+        "mot": true
+      },
+      {
+        "id": "U-02",
+        "persona": "manager",
+        "stage": "day-1",
+        "title": "派活并看到拆解",
+        "mot": true
+      },
+      {
+        "id": "U-03",
+        "persona": "owner",
+        "stage": "daily",
+        "title": "审批三手势写回",
+        "mot": true
+      },
+      {
+        "id": "U-04",
+        "persona": "owner",
+        "stage": "exception",
+        "title": "紧急制动与恢复",
+        "mot": true
+      },
+      {
+        "id": "U-05",
+        "persona": "guest",
+        "stage": "exception",
+        "title": "C 端首响与转人工",
+        "mot": true
+      }
+    ],
+    "tasks": [
+      {
+        "id": "U2-T01",
+        "persona": "manager",
+        "criticality": "P0",
+        "budgetMs": 60000,
+        "paths": [
+          "normal",
+          "error",
+          "offline"
+        ]
+      },
+      {
+        "id": "U2-T02",
+        "persona": "owner",
+        "criticality": "P0",
+        "budgetMs": 30000,
+        "paths": [
+          "normal",
+          "boundary",
+          "permission"
+        ]
+      }
+    ],
+    "research": {
+      "participants": [],
+      "methods": [
+        "think-aloud",
+        "first-click",
+        "five-second",
+        "tree-test"
+      ],
+      "instruments": [
+        "SUS",
+        "SEQ",
+        "NASA-TLX",
+        "CSAT"
+      ]
+    }
+  },
+  "outcome": {
+    "roles": [
+      {
+        "role": "chief-pm",
+        "agentPreset": "chief-pm",
+        "al": "AL3",
+        "deliverableUnit": "决策包",
+        "minSubstance": "含结论/依据/影响面/待决项的决策包",
+        "kpis": [
+          {
+            "name": "需求澄清通过率",
+            "source": "pm_runs / pm_tasks / pm_artifacts（需独立真实查询；本配置不填基线或实际值）",
+            "baseline": null,
+            "target": null
+          }
+        ],
+        "attribution": "observational",
+        "guardrails": [
+          "误路由率",
+          "返工率"
+        ]
+      },
+      {
+        "role": "requirement-analyst",
+        "agentPreset": "requirement-analyst",
+        "al": "AL3",
+        "deliverableUnit": "需求澄清单",
+        "minSubstance": "四问齐全且可进入研发",
+        "kpis": [
+          {
+            "name": "澄清单一次通过率",
+            "source": "pm_runs / pm_tasks / pm_artifacts（需独立真实查询；本配置不填基线或实际值）",
+            "baseline": null,
+            "target": null
+          }
+        ],
+        "attribution": "observational",
+        "guardrails": [
+          "返工率"
+        ]
+      },
+      {
+        "role": "release-guardian",
+        "agentPreset": "release-guardian",
+        "al": "AL3",
+        "deliverableUnit": "发布门禁结论",
+        "minSubstance": "含门禁项/失败项/回归证据",
+        "kpis": [
+          {
+            "name": "门禁结论与真实门禁一致率",
+            "source": "pm_runs / pm_tasks / pm_artifacts（需独立真实查询；本配置不填基线或实际值）",
+            "baseline": null,
+            "target": null
+          }
+        ],
+        "attribution": "observational",
+        "guardrails": [
+          "漏拦率"
+        ]
+      },
+      {
+        "role": "red-teamer",
+        "agentPreset": "red-teamer",
+        "al": "AL3",
+        "deliverableUnit": "红队报告",
+        "minSubstance": "含用例/证据/修复建议",
+        "kpis": [
+          {
+            "name": "红线用例检出率",
+            "source": "pm_runs / pm_tasks / pm_artifacts（需独立真实查询；本配置不填基线或实际值）",
+            "baseline": null,
+            "target": null
+          }
+        ],
+        "attribution": "observational",
+        "guardrails": [
+          "误报率"
+        ]
+      }
+    ],
+    "taskSuites": [
+      "acceptance/outcomes/industry.yaml"
+    ],
+    "receipts": [],
+    "fixtureMarker": "suite.rdas.workloom-pm",
+    "residualDisclosure": "本产品验收若另行获准派单，会保留带 suite.rdas.workloom-pm 标记的线程和事件；不删除审计链，须列明残留并排除 ADR/HIR 与经营指标。本轮 validate-only 不派单、不生成回执。"
+  },
+  "autonomy": {
+    "interventionTaxonomy": "H0-H4",
+    "fixtureFilters": [
+      "suite.",
+      "suite-",
+      "apr-suite-",
+      "apr-e-",
+      "T-suite",
+      "suite.rdas."
+    ],
+    "windows": [
+      "4w"
+    ],
+    "targetPrecisionPp": 10,
+    "offlineAuditSample": 10
+  },
+  "soak": {
+    "hours": [
+      24,
+      168,
+      672
+    ],
+    "metrics": [
+      "success",
+      "latency",
+      "cost",
+      "drift"
+    ]
+  },
+  "environment": {
+    "kind": "local-preview",
+    "allowWrites": false,
+    "supportDir": null,
+    "target": {
+      "apiUrl": "http://localhost:8987",
+      "pcUrl": "http://localhost:5373",
+      "bMobileUrl": "http://localhost:5375",
+      "cMobileUrl": "http://localhost:5376"
+    },
+    "notes": "默认仅声明本产品本地源码预览档位，数据为 simulated、allowWrites=false；不得将其当作已安装客户端或生产验收。本轮只执行只读配置校验，未连接这些目标；真实受控模型评测由独立 PM driver 与逐请求预算证据约束。"
+  },
+  "live": {
+    "enabled": false,
+    "requireRealModels": true,
+    "allowDb": false,
+    "budgets": {
+      "maxLlmCalls": 40,
+      "maxLlmTokens": 300000,
+      "maxImages": 0,
+      "maxVideoClips": 0,
+      "minVideoSeconds": 10,
+      "maxVideoSeconds": 15,
+      "maxVideoSecondsTotal": 0,
+      "maxCostCny": 120,
+      "maxWallClockMin": 45
+    },
+    "models": [],
+    "tasks": [],
+    "notes": "通用 RDAS live 入口尚不承载本产品 PM API 的逐请求预算合同，默认关闭，保持生产能力未验证。原生图/视频/多模态和宿主 bash 工具任务完整保留在 docs/upstream/acceptance-profile.json 及继承资产代码中，不列入本轮 PM 默认授权代表任务，不添加虚构模型或回执。真实 PM 模型/团队验收通过下述 pmEvaluation 的显式命令与独立预算代理进行，不能由配置通过替代。"
+  },
+  "journeys": [
+    {
+      "id": "EXP-01",
+      "persona": "owner",
+      "title": "首启看到价值与待拍板",
+      "script": "builtin:first-value"
+    },
+    {
+      "id": "EXP-02",
+      "persona": "owner",
+      "title": "审批三手势写回",
+      "script": "builtin:approval"
+    },
+    {
+      "id": "EXP-03",
+      "persona": "owner",
+      "title": "一键溯源",
+      "script": "builtin:traceability"
+    },
+    {
+      "id": "EXP-04",
+      "persona": "owner",
+      "title": "紧急制动确认与撤回",
+      "script": "builtin:brake"
+    },
+    {
+      "id": "EXP-05",
+      "persona": "manager",
+      "title": "派活并看拆解",
+      "script": "builtin:dispatch"
+    },
+    {
+      "id": "EXP-06",
+      "persona": "manager",
+      "title": "统一待办聚合",
+      "script": "builtin:inbox"
+    },
+    {
+      "id": "EXP-07",
+      "persona": "staff",
+      "title": "移动端接活（390px）",
+      "script": "builtin:mobile-staff"
+    },
+    {
+      "id": "EXP-08",
+      "persona": "partner",
+      "title": "伙伴授权边界可见",
+      "script": "builtin:partner-scope"
+    },
+    {
+      "id": "EXP-09",
+      "persona": "guest",
+      "title": "C 端首响与转人工",
+      "script": "builtin:guest-service"
+    },
+    {
+      "id": "EXP-10",
+      "persona": "owner",
+      "title": "围栏 dry-run",
+      "script": "builtin:dry-run"
+    }
+  ],
+  "notes": "独立 WorkLoom PM 默认验收声明：/development 为首入口，四端声明使用本产品偏移端口，不复用旧 IM 的 preview:all/默认端口/数据库。276 全清单保留；通用 O 域保留 chief-pm 澄清正常 k=5、输入失败、无身份三路径合同；新 PM 团队代表目标见 pmEvaluation。原生图、视频、宿主 bash 和其它上游任务仅作为继承资产留档，不授权本轮执行。profile-check 与 outcome --validate-only 必须保持业务未验证，真实模型、UI、长跑及完整 RDAS 需独立实际证据。",
+  "isolation": {
+    "independentProduct": true,
+    "isolated": true,
+    "productRepository": "geniusdapeng-collab/workloom-pm",
+    "sourceProfileRepository": "workloom-ai/workloom-im",
+    "upstreamProfile": "docs/upstream/acceptance-profile.json",
+    "upstreamProfileSha256": "f9e92ab4ad94513ed69f7c239e17dc6a3844567265fc975873b9ff71fa6042c8",
+    "notes": "本仓为由上游复制改造的独立 PM 产品；PM 专属实现保留在 industry 层。本配置只声明本产品独立端口与专属测试数据范围，不授权原 IM、其它行业仓或生产目标写入；本轮不执行舰队下发。"
+  },
+  "routes": {
+    "home": "/development"
+  },
+  "pmEvaluation": {
+    "schema": "workloom.pm-evaluation-profile/v1",
+    "driver": "apps/server/src/industry/ai-pm/acceptance/evaluate.mts",
+    "command": "pnpm pm:eval",
+    "documentation": "docs/PM-EVALUATION.md",
+    "executedByDefault": false,
+    "declaredModel": "deepseek-flash",
+    "budgetAuthority": "scripts/pm-budget-proxy.mjs 的同 run 持久化逐物理请求账本；输入使用可信 tokenizer 预占，未知用量冻结，限额以当前 run 回执为准",
+    "representativeGoals": [
+      {
+        "id": "PM-SINGLE-PRD",
+        "caseId": "single-requirement-analyst",
+        "goal": "给定研发团队需求材料，产出包含用户场景、P0/P1/P2、字段与正常/边界/权限验收的 result.md。",
+        "measurementStatus": "not-run-by-profile-validation"
+      },
+      {
+        "id": "PM-TEAM-TODO",
+        "caseId": "team-todo-long",
+        "goal": "四角色依赖链交付需求、todo.mjs、至少六个自身测试、评测和交付说明；独立沙箱验收中文/emoji、ID、翻转/删除、边界和副本隔离，并检查长文尾标保留。",
+        "measurementStatus": "not-run-by-profile-validation"
+      },
+      {
+        "id": "PM-TEAM-LEDGER",
+        "caseId": "team-ledger-long",
+        "goal": "四角色依赖链交付容量账本与至少六个自身测试；独立验收幂等、额度不足不改状态、释放、输入错误、特殊 ID 与副本隔离。",
+        "measurementStatus": "not-run-by-profile-validation"
+      }
+    ],
+    "evidenceRequirements": [
+      "本轮真实 model/responseId/usage，不能由配置或 HTTP200 代替",
+      "原始 goal 与逻辑 case、首次/最新/attempt 分母分别保留",
+      "真实计划节点、依赖祖先材料、实际文件与 SHA-256 读回",
+      "自身测试与可信独立业务断言由 OS 沙箱实际执行",
+      "同一物理请求预算账本及失败/取消/未知计量证据"
+    ],
+    "notes": "通用 outcome 套件继续验证 chief-pm 澄清正常/错误/权限合同；它仍使用 legacy thread read-back，不能冒充新 PM DAG 已完成。14 岗、两复杂团队与模式召回由 driver 单列，未运行的模型召回为 null，规则路由另列。"
+  },
+  "coverageDeclaration": {
+    "checklist": "docs/acceptance/checklist.v3.json",
+    "totalItems": 276,
+    "policy": "完整 276 项继续进入覆盖率分母；本轮 profile-check/outcome --validate-only 只证明配置结构，未运行项保持 not-run/unverified，不生成条目 pass。",
+    "inheritedAssets": "上游 profile 原文与媒体/通用工具实现保留；不参与本轮默认 PM 代表任务，不能从任务移出推导为验收豁免。"
+  }
+}
